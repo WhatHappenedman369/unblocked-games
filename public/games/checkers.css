@@ -1,0 +1,229 @@
+/* Checkers */
+.stage[data-game="checkers"] {
+  max-width: 430px;
+  padding: 12px;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(255, 201, 60, 0.14), transparent 55%),
+    linear-gradient(160deg, #2b1b12, #452a1a 60%, #2b1b12);
+  color: #fff8ec;
+}
+.stage[data-game="checkers"]:has(.stage-overlay:not([hidden])) {
+  min-height: 350px;
+}
+
+.chk-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chk-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.chk-side {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 253, 248, 0.22);
+  background: rgba(255, 253, 248, 0.08);
+  color: #fff8ec;
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.chk-side b {
+  font-family: var(--display);
+  font-size: 0.9rem;
+  line-height: 1;
+}
+.chk-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid #1a0f0a;
+  flex: none;
+}
+.chk-dot.p1 { background: radial-gradient(circle at 34% 28%, #ffb0a3, #ff5a47 55%, #c33220); }
+.chk-dot.p2 { background: radial-gradient(circle at 34% 28%, #fff4c2, #ffc93c 55%, #d99a13); }
+
+.chk-turn {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffc93c;
+  white-space: nowrap;
+}
+
+.chk-status {
+  min-height: 1.15em;
+  margin: 0;
+  text-align: center;
+  color: #f7e8cf;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.35;
+  transition: color 0.2s ease;
+}
+.chk-status.is-jump { color: #ffc93c; }
+.chk-status.is-win { color: #ffc93c; }
+.chk-status.is-lose { color: #ffb3a8; }
+
+.chk-board {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
+  padding: 8px;
+  background: #1a0f0a;
+  border: 2px solid #0f0805;
+  border-radius: 16px;
+  box-shadow: 0 4px 0 #120a06, inset 0 2px 0 rgba(255, 255, 255, 0.08);
+}
+
+.chk-sq {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  font: inherit;
+  color: inherit;
+}
+.chk-sq.is-light {
+  background: #f4e3be;
+  box-shadow: inset 0 -2px 0 rgba(120, 80, 40, 0.15);
+}
+.chk-sq.is-dark {
+  background: #a86f42;
+  box-shadow: inset 0 -2px 0 rgba(60, 30, 10, 0.25);
+  cursor: default;
+}
+
+.chk-sq.is-selectable { cursor: pointer; }
+.chk-sq.is-selectable::after {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  border: 2px dashed rgba(255, 201, 60, 0.92);
+  border-radius: 7px;
+  pointer-events: none;
+  animation: chkGlow 1s ease-in-out infinite alternate;
+}
+.chk-sq.is-selectable.is-forced::after {
+  border-color: #ff8a4c;
+  border-style: solid;
+}
+@keyframes chkGlow {
+  from { opacity: 0.45; transform: scale(0.93); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.chk-sq.is-selected::after {
+  content: "";
+  position: absolute;
+  inset: 3%;
+  border: 2.5px solid #fff8ec;
+  border-radius: 7px;
+  box-shadow: 0 0 12px rgba(255, 248, 236, 0.65);
+  pointer-events: none;
+}
+
+.chk-sq.is-target { cursor: pointer; }
+.chk-sq.is-target::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  width: 27%;
+  height: 27%;
+  border-radius: 50%;
+  background: #3ddc97;
+  border: 2px solid #0f5a42;
+  box-shadow: 0 0 0 4px rgba(61, 220, 151, 0.25);
+  pointer-events: none;
+  animation: chkTarget 0.75s ease-in-out infinite alternate;
+}
+@keyframes chkTarget {
+  from { transform: scale(0.8); opacity: 0.75; }
+  to { transform: scale(1.12); opacity: 1; }
+}
+
+.chk-piece {
+  position: relative;
+  z-index: 1;
+  width: 78%;
+  height: 78%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid #1a0f0a;
+  box-shadow: 0 2px 0 rgba(20, 10, 5, 0.45), inset 0 -3px 4px rgba(0, 0, 0, 0.28);
+}
+.chk-piece.is-p1 {
+  background: radial-gradient(circle at 34% 28%, #ffc4b8 0%, #ff5a47 42%, #b82a1a 100%);
+}
+.chk-piece.is-p2 {
+  background: radial-gradient(circle at 34% 28%, #fff4c2 0%, #ffc93c 46%, #c48b10 100%);
+}
+.chk-piece::before {
+  content: "";
+  position: absolute;
+  inset: 17%;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+}
+
+.chk-piece.is-king::after {
+  content: "♛";
+  position: relative;
+  z-index: 1;
+  font-size: clamp(0.5rem, 2.2vw, 0.85rem);
+  line-height: 1;
+  color: #1a0f0a;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.chk-piece.is-king.is-p2::after { color: #5a3608; }
+
+.chk-piece.is-moving {
+  animation: chkDrop 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+}
+@keyframes chkDrop {
+  0% { transform: scale(0.55) translateY(-12%); opacity: 0.4; }
+  70% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+.chk-piece.is-new-king::after {
+  animation: chkCrown 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.5) both;
+}
+@keyframes chkCrown {
+  from { transform: scale(0.2) rotate(-25deg); opacity: 0; }
+  to { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@media (max-width: 380px) {
+  .stage[data-game="checkers"] { padding: 9px; }
+  .chk-wrap { gap: 6px; }
+  .chk-board { gap: 2px; padding: 6px; border-radius: 13px; }
+  .chk-status { font-size: 0.76rem; }
+  .chk-side { padding: 3px 8px; font-size: 0.68rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chk-sq.is-selectable::after,
+  .chk-sq.is-target::before,
+  .chk-piece.is-moving,
+  .chk-piece.is-new-king::after {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,177 @@
+/* Reaction Duel — two-player reflex battle */
+.stage[data-game="reactionduel"] {
+  max-width: 460px;
+  min-height: 344px;
+  padding: 12px;
+  background: #0e1533;
+}
+.duel-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.duel-arena {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 6px;
+  min-height: 226px;
+  padding: 16px 10px;
+  overflow: hidden;
+  border: 2px solid #081123;
+  border-radius: 20px;
+  background: radial-gradient(circle at 50% 20%, #1d2b5c, #0b1230);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.06);
+  transition: background 0.12s ease;
+}
+.duel-arena[data-phase="wait"] {
+  animation: duelWait 1.15s ease-in-out infinite alternate;
+}
+@keyframes duelWait {
+  from { box-shadow: inset 0 0 0 2px rgba(255, 201, 60, 0.15), 0 0 0 rgba(255, 201, 60, 0); }
+  to { box-shadow: inset 0 0 0 2px rgba(255, 201, 60, 0.5), 0 0 22px rgba(255, 201, 60, 0.22); }
+}
+.duel-arena[data-phase="go"] {
+  background: radial-gradient(circle at 50% 30%, #55f0a8, #0e9e66);
+  animation: duelGo 0.32s ease both;
+}
+@keyframes duelGo {
+  0% { transform: scale(0.985); }
+  55% { transform: scale(1.015); }
+  100% { transform: scale(1); }
+}
+.duel-arena[data-phase="result"] {
+  background: radial-gradient(circle at 50% 30%, #263a71, #101b40);
+}
+.duel-arena[data-phase="over"] {
+  background: radial-gradient(circle at 50% 30%, #34477e, #131f45);
+}
+
+.duel-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 4px;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+}
+.duel-side-p1 { color: #ffb1a6; }
+.duel-side-p2 { color: #b9e7fb; }
+.duel-name {
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.duel-score {
+  font-family: var(--display);
+  font-size: 2.55rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.duel-side-p1 .duel-score { color: #ff5a47; }
+.duel-side-p2 .duel-score { color: #57c7f2; }
+.duel-key {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid currentColor;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  opacity: 0.85;
+}
+
+.duel-center {
+  min-width: 88px;
+  text-align: center;
+}
+.duel-status {
+  font-family: var(--display);
+  font-size: clamp(1.05rem, 4vw, 1.4rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #fff8ec;
+}
+.duel-arena[data-phase="go"] .duel-status {
+  color: #062b1c;
+  font-size: clamp(1.9rem, 8.5vw, 2.6rem);
+}
+.duel-result {
+  min-height: 1.25em;
+  margin-top: 6px;
+  color: #ffe9a8;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.28;
+}
+.duel-arena[data-phase="go"] .duel-result { color: #0b4a32; }
+
+.duel-pads {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.duel-pad {
+  padding: 14px 8px;
+  border: 2px solid #081123;
+  border-radius: 20px;
+  box-shadow: 0 4px 0 #081123;
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.duel-pad-p1 {
+  background: var(--coral);
+  color: #fff8ec;
+}
+.duel-pad-p2 {
+  background: var(--sky);
+  color: var(--ink);
+}
+.duel-pad small {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--body);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  opacity: 0.82;
+}
+.duel-pad:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #081123;
+}
+
+@media (max-width: 380px) {
+  .stage[data-game="reactionduel"] { padding: 9px; }
+  .duel-wrap { gap: 8px; }
+  .duel-arena { min-height: 206px; padding: 12px 6px; }
+  .duel-score { font-size: 2.1rem; }
+  .duel-center { min-width: 76px; }
+  .duel-result { font-size: 0.64rem; }
+  .duel-pad { padding: 12px 6px; font-size: 0.88rem; border-radius: 16px; }
+  .duel-name { font-size: 0.52rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .duel-arena[data-phase="wait"],
+  .duel-arena[data-phase="go"] {
+    animation: none !important;
+  }
+}

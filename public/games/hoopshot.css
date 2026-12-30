@@ -1,0 +1,17 @@
+/* Hoop Shot — stage shell */
+.stage[data-game="hoopshot"] {
+  max-width: 480px;
+  padding: 0;
+  background: #0b0e2a;
+}
+.hoop-wrap {
+  position: relative;
+  width: 100%;
+}
+.hoop-wrap .game-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  cursor: crosshair;
+}

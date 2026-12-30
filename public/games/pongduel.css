@@ -1,0 +1,16 @@
+/* Pong Duel — two-player Pong stage */
+.stage[data-game="pongduel"] {
+  max-width: 480px;
+  padding: 0;
+  background: #070b22;
+}
+.pong-wrap {
+  position: relative;
+  width: 100%;
+}
+.pong-wrap .game-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+}

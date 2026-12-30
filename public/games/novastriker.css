@@ -1,0 +1,15 @@
+/* Nova Striker — stage shell */
+.stage[data-game="novastriker"] {
+  max-width: 480px;
+  padding: 0;
+  background: #060a20;
+}
+.nova-wrap {
+  position: relative;
+  width: 100%;
+}
+.nova-wrap .game-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}

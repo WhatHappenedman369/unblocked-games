@@ -1,0 +1,202 @@
+/* Dots & Boxes — two-player hotseat board */
+.stage[data-game="dotsboxes"] {
+  max-width: 460px;
+  padding: 12px;
+  background: linear-gradient(160deg, #fff8ec, #ffe3cf);
+}
+.dots-wrap {
+  --dots-p1: #ff5a47;
+  --dots-p2: #2f9fe0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dots-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dots-player {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #fffdf8;
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 800;
+  box-shadow: 2px 2px 0 var(--ink);
+  opacity: 0.65;
+  transition: opacity 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.dots-player i {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+}
+.dots-player.is-p1 i { background: var(--dots-p1); }
+.dots-player.is-p2 i { background: var(--dots-p2); }
+.dots-player b {
+  display: inline-block;
+  font-family: var(--display);
+  font-size: 0.96rem;
+  line-height: 1;
+}
+.dots-player.is-active {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+.dots-player.is-p1.is-active {
+  background: #ffe1dc;
+  box-shadow: 3px 3px 0 var(--dots-p1);
+}
+.dots-player.is-p2.is-active {
+  background: #dff2fd;
+  box-shadow: 3px 3px 0 var(--dots-p2);
+}
+
+.dots-status {
+  min-height: 1.35em;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.dots-status.is-p1 { color: #d23c2b; }
+.dots-status.is-p2 { color: #1c78b4; }
+.dots-status.is-win { color: #14213d; }
+.dots-status.is-draw { color: var(--ink-soft); }
+
+.dots-board {
+  width: 100%;
+  max-width: 392px;
+  margin-inline: auto;
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  grid-template-rows: repeat(9, 1fr);
+  padding: 6px;
+  background: #fffdf8;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.dot-node {
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.dot-node::before {
+  content: "";
+  width: 28%;
+  max-width: 9px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.dot-line {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+.dot-line::before {
+  content: "";
+  position: absolute;
+  background: rgba(20, 33, 61, 0.13);
+  border-radius: 999px;
+  transition: background 0.15s ease;
+}
+.dot-line-h::before {
+  left: 4%;
+  right: 4%;
+  top: 50%;
+  height: 9px;
+  transform: translateY(-50%);
+}
+.dot-line-v::before {
+  top: 4%;
+  bottom: 4%;
+  left: 50%;
+  width: 9px;
+  transform: translateX(-50%);
+}
+.dot-line:hover:not(:disabled)::before,
+.dot-line:focus-visible::before {
+  background: rgba(20, 33, 61, 0.4);
+}
+.dot-line:disabled { opacity: 1; cursor: default; }
+.dot-line.is-drawn::before { transform-origin: center; }
+.dot-line.is-drawn.is-p1::before { background: var(--dots-p1); }
+.dot-line.is-drawn.is-p2::before { background: var(--dots-p2); }
+.dot-line-h.is-drawn::before { animation: dotLineH 0.2s ease both; }
+.dot-line-v.is-drawn::before { animation: dotLineV 0.2s ease both; }
+@keyframes dotLineH {
+  from { transform: translateY(-50%) scaleX(0.2); }
+  to { transform: translateY(-50%) scaleX(1); }
+}
+@keyframes dotLineV {
+  from { transform: translateX(-50%) scaleY(0.2); }
+  to { transform: translateX(-50%) scaleY(1); }
+}
+
+.dot-box {
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  overflow: hidden;
+  background: rgba(20, 33, 61, 0.035);
+  transition: background 0.2s ease;
+}
+.dot-box-tag {
+  font-family: var(--display);
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  color: transparent;
+}
+.dot-box.is-p1 {
+  background: rgba(255, 90, 71, 0.88);
+}
+.dot-box.is-p2 {
+  background: rgba(87, 199, 242, 0.92);
+}
+.dot-box.is-p1 .dot-box-tag { color: #fff8ec; }
+.dot-box.is-p2 .dot-box-tag { color: #14213d; }
+.dot-box.is-new { animation: dotBoxPop 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.4) both; }
+@keyframes dotBoxPop {
+  0% { transform: scale(0.55); }
+  55% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+@media (max-width: 380px) {
+  .stage[data-game="dotsboxes"] { padding: 9px; }
+  .dots-wrap { gap: 6px; }
+  .dots-player { padding: 3px 8px; font-size: 0.69rem; }
+  .dots-status { font-size: 0.76rem; }
+  .dot-box-tag { font-size: 0.56rem; }
+  .dot-line-h::before { height: 7px; }
+  .dot-line-v::before { width: 7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot-box.is-new,
+  .dot-line-h.is-drawn::before,
+  .dot-line-v.is-drawn::before {
+    animation: none !important;
+  }
+}

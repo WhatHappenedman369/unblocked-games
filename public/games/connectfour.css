@@ -1,0 +1,155 @@
+/* Connect Four */
+.stage[data-game="connectfour"] {
+  max-width: 460px;
+  padding: 12px;
+  background: linear-gradient(160deg, #0f2342, #1b3f70);
+}
+
+.c4-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.c4-status {
+  min-height: 1.3em;
+  margin: 0;
+  text-align: center;
+  color: #dbe8ff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+.c4-status.is-win { color: #ffc93c; }
+.c4-status.is-lose { color: #ffb3a8; }
+.c4-status.is-draw { color: #c9d6ee; }
+
+.c4-board {
+  width: 100%;
+  max-width: 392px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.c4-cols {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+.c4-col {
+  display: grid;
+  place-items: center;
+  height: 28px;
+  padding: 0;
+  border: 2px solid #0a1730;
+  border-radius: 10px;
+  background: #16325a;
+  color: #ffc93c;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #081123;
+}
+.c4-col .c4-arrow {
+  display: inline-block;
+  font-size: 0.68rem;
+  line-height: 1;
+  color: #ffc93c;
+  opacity: 0.45;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.c4-col:hover:not(:disabled),
+.c4-col:focus-visible {
+  background: #1f4478;
+}
+.c4-col:hover:not(:disabled) .c4-arrow,
+.c4-col:focus-visible .c4-arrow {
+  opacity: 1;
+  transform: translateY(3px);
+}
+.c4-col:disabled {
+  cursor: default;
+  opacity: 0.5;
+  box-shadow: none;
+}
+
+.c4-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  padding: 8px;
+  background: linear-gradient(180deg, #2456a0, #1c4486);
+  border: 2px solid #0a1730;
+  border-radius: 18px;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.18), 4px 4px 0 #081123;
+}
+
+.c4-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #0a1832 0%, #0d2144 70%);
+  box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+}
+.c4-cell:hover {
+  background: radial-gradient(circle at 50% 35%, #0d2044 0%, #122a55 70%);
+}
+
+.c4-disc {
+  position: relative;
+  display: block;
+  width: 82%;
+  height: 82%;
+  border-radius: 50%;
+}
+.c4-disc-red {
+  background: radial-gradient(circle at 34% 28%, #ffb0a3 0%, #ff5a47 42%, #c33220 100%);
+  border: 2px solid #7d1a0d;
+  box-shadow: inset 0 -3px 4px rgba(0, 0, 0, 0.25), 0 0 10px rgba(255, 90, 71, 0.4);
+}
+.c4-disc-yellow {
+  background: radial-gradient(circle at 34% 28%, #fff4c2 0%, #ffc93c 45%, #d99a13 100%);
+  border: 2px solid #7a5308;
+  box-shadow: inset 0 -3px 4px rgba(0, 0, 0, 0.22), 0 0 10px rgba(255, 201, 60, 0.38);
+}
+
+.c4-disc.is-dropping {
+  animation: c4Drop 0.46s cubic-bezier(0.25, 0.7, 0.35, 1) both;
+}
+@keyframes c4Drop {
+  0% { transform: translateY(calc(-1 * var(--c4-fall, 120px))) scale(1.03); }
+  68% { transform: translateY(0) scale(1.08, 0.9); }
+  84% { transform: translateY(-5px) scale(0.97, 1.04); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.c4-cell.is-win {
+  box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.55), 0 0 0 2px #ffc93c, 0 0 14px rgba(255, 201, 60, 0.75);
+}
+.c4-cell.is-win .c4-disc {
+  animation: c4Win 0.7s ease-in-out infinite alternate;
+}
+@keyframes c4Win {
+  from { transform: scale(1); filter: brightness(1); }
+  to { transform: scale(1.1); filter: brightness(1.22); }
+}
+
+@media (max-width: 380px) {
+  .stage[data-game="connectfour"] { padding: 9px; }
+  .c4-board { gap: 4px; }
+  .c4-cols { gap: 4px; }
+  .c4-grid { gap: 4px; padding: 6px; border-radius: 14px; }
+  .c4-col { height: 24px; }
+  .c4-status { font-size: 0.78rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c4-disc.is-dropping,
+  .c4-cell.is-win .c4-disc {
+    animation: none !important;
+  }
+}

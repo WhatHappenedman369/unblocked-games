@@ -1,0 +1,184 @@
+/* Battleship */
+.stage[data-game="battleship"] {
+  max-width: 540px;
+  padding: 12px;
+  background:
+    radial-gradient(circle at 85% 8%, rgba(87, 199, 242, 0.2), transparent 46%),
+    linear-gradient(165deg, #062a44, #0a4266 55%, #062a44);
+  color: #e6f6ff;
+}
+.stage[data-game="battleship"]:has(.stage-overlay:not([hidden])) {
+  min-height: 350px;
+}
+
+.bs-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.bs-status {
+  min-height: 1.2em;
+  margin: 0;
+  text-align: center;
+  color: #cfeaff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.35;
+  transition: color 0.2s ease;
+}
+.bs-status.is-hit,
+.bs-status.is-good { color: #ffc93c; }
+.bs-status.is-bad,
+.bs-status.is-lose { color: #ffb3a8; }
+.bs-status.is-win { color: #3ddc97; }
+
+.bs-boards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.bs-panel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.bs-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.bs-panel-title {
+  font-family: var(--display);
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff8ec;
+  white-space: nowrap;
+}
+
+.bs-left {
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: #9fd4f5;
+  white-space: nowrap;
+}
+
+.bs-board {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 2px;
+  padding: 4px;
+  background: rgba(4, 24, 40, 0.75);
+  border: 2px solid #031a2d;
+  border-radius: 10px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.08), 0 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+.bs-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(87, 199, 242, 0.16);
+  border-radius: 3px;
+  background: #0b4263;
+  font: inherit;
+  color: inherit;
+}
+
+[data-board="enemy"] .bs-cell {
+  cursor: crosshair;
+  transition: background 0.12s ease, box-shadow 0.12s ease, transform 0.12s ease;
+}
+[data-board="enemy"] .bs-cell:hover:not(:disabled) {
+  background: #146392;
+  box-shadow: inset 0 0 0 1px #9fd4f5;
+}
+[data-board="enemy"] .bs-cell:not(:disabled):active {
+  transform: scale(0.92);
+}
+[data-board="enemy"] .bs-cell:disabled { cursor: default; }
+
+.bs-cell.is-ship {
+  background: #6f8fb8;
+  border-color: #3e5c82;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.bs-cell.is-hit {
+  background: radial-gradient(circle at 50% 42%, #fff3c4 0 14%, #ffc93c 15% 34%, #ff5a47 36% 68%, #b82a1a 100%);
+  border-color: #7d1a0d;
+}
+
+.bs-cell.is-miss { background: #0c3854; }
+.bs-cell.is-miss::after {
+  content: "";
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background: #9fd4f5;
+  opacity: 0.85;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.25);
+}
+
+.bs-cell.is-sunk {
+  background: radial-gradient(circle at 50% 42%, #5c1a10 0 44%, #2e0c08 100%);
+  border-color: #1a0604;
+}
+.bs-cell.is-sunk::after {
+  content: "✕";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.6rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #ffc93c;
+}
+
+.bs-cell.just-hit { animation: bsHit 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3) both; }
+.bs-cell.just-miss { animation: bsMiss 0.42s ease both; }
+.bs-cell.just-sunk { animation: bsSunk 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.3) both; }
+@keyframes bsHit {
+  0% { transform: scale(0.55); filter: brightness(2); }
+  55% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+@keyframes bsMiss {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes bsSunk {
+  0% { transform: scale(0.5) rotate(-8deg); filter: brightness(2.2); }
+  55% { transform: scale(1.3) rotate(4deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@media (max-width: 480px) {
+  .stage[data-game="battleship"] { padding: 9px; }
+  .bs-wrap { gap: 7px; }
+  .bs-boards { grid-template-columns: 1fr; gap: 10px; }
+  .bs-board { width: 100%; max-width: 330px; margin-inline: auto; }
+  .bs-status { font-size: 0.77rem; }
+  .bs-cell.is-sunk::after { font-size: 0.55rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bs-cell.just-hit,
+  .bs-cell.just-miss,
+  .bs-cell.just-sunk {
+    animation: none !important;
+  }
+}

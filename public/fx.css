@@ -1,0 +1,132 @@
+/* Break Time Arcade — shared effects and small premium touches */
+
+.fx-host { position: relative; }
+
+/* ---------- Burst dots ---------- */
+.fx-dot {
+  position: absolute;
+  z-index: 40;
+  pointer-events: none;
+  border-radius: 50%;
+  animation: fxBurst 0.65s cubic-bezier(0.15, 0.75, 0.3, 1) forwards;
+}
+@keyframes fxBurst {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
+  65% { opacity: 1; transform: translate(calc(-50% + var(--fx-x)), calc(-50% + var(--fx-y))) scale(1) rotate(var(--fx-r)); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--fx-x)), calc(-50% + var(--fx-y) + var(--fx-g, 26px))) scale(0.3) rotate(calc(var(--fx-r) * 1.6)); }
+}
+
+/* ---------- Floating score text ---------- */
+.fx-float {
+  position: absolute;
+  z-index: 42;
+  pointer-events: none;
+  white-space: nowrap;
+  font-family: var(--display, "Arial Black", sans-serif);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-shadow: 0 2px 0 rgba(8, 17, 35, 0.5), 0 0 14px rgba(8, 17, 35, 0.25);
+  animation: fxFloat 0.85s ease-out forwards;
+}
+@keyframes fxFloat {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
+  16% { opacity: 1; transform: translate(-50%, -65%) scale(1.14); }
+  100% { opacity: 0; transform: translate(-50%, calc(-65% - var(--fx-rise, 46px))) scale(0.95); }
+}
+
+/* ---------- Ripple, flash, confetti ---------- */
+.fx-ripple {
+  position: absolute;
+  z-index: 39;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: fxRipple 0.45s ease-out forwards;
+}
+@keyframes fxRipple {
+  from { opacity: 0.9; transform: scale(0.4); }
+  to { opacity: 0; transform: scale(3.6); }
+}
+
+.fx-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 36;
+  pointer-events: none;
+  animation: fxFlash 0.26s ease-out forwards;
+}
+@keyframes fxFlash {
+  0% { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+
+.fx-confetti {
+  position: absolute;
+  inset: 0;
+  z-index: 46;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fx-confetti i {
+  position: absolute;
+  top: -20px;
+  display: block;
+  border-radius: 2px;
+  animation: fxConfetti var(--fx-d, 2200ms) cubic-bezier(0.2, 0.6, 0.4, 1) forwards;
+}
+@keyframes fxConfetti {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--fx-x, 0px), 580px) rotate(var(--fx-r, 720deg)); }
+}
+
+/* ---------- Reusable pop for card cells and pieces ---------- */
+.fx-pop { animation: fxPop 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.4) both; }
+@keyframes fxPop {
+  0% { transform: scale(0.7); }
+  55% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+.fx-wobble { animation: fxWobble 0.4s ease both; }
+@keyframes fxWobble {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-6px) rotate(-2deg); }
+  45% { transform: translateX(5px) rotate(2deg); }
+  70% { transform: translateX(-3px) rotate(-1deg); }
+}
+
+/* ---------- Stat chips pop when their value changes ---------- */
+.stat-chip.is-bump { animation: statBump 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.5); }
+@keyframes statBump {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.12) translateY(-2px); box-shadow: 3px 4px 0 var(--ink); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- Game window: soft entrance for the stage content ---------- */
+.stage > :not(.stage-overlay) { animation: stageIn 0.32s ease both; }
+@keyframes stageIn {
+  from { opacity: 0; transform: translateY(6px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Micro press feedback for every button inside a game. */
+#stage button { transition: transform 0.12s ease, filter 0.12s ease; }
+#stage button:not(:disabled):active { transform: scale(0.955); filter: brightness(1.06); }
+
+/* Small pulse for the sound button when it changes. */
+.sound-btn .sound-icon { display: inline-block; font-size: 0.95rem; line-height: 1; }
+.sound-btn.is-muted { background: #e6dfd0; color: #68758e; }
+.sound-btn.is-muted .sound-icon { opacity: 0.75; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-dot, .fx-float, .fx-ripple, .fx-flash, .fx-confetti { display: none !important; animation: none !important; }
+  .stage > :not(.stage-overlay) { animation: none !important; }
+  .stat-chip.is-bump { animation: none !important; }
+  .fx-pop, .fx-wobble { animation: none !important; }
+}

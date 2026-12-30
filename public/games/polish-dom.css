@@ -1,0 +1,18 @@
+/* Break Time Arcade — extra polish for the puzzle games */
+
+/* New guesses in Code Cracker slide in from the side. */
+.code-row { animation: codeRowIn 0.26s ease both; }
+@keyframes codeRowIn {
+  from { opacity: 0; transform: translateX(-7px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 2048: a gentle tilt when a big tile lands. */
+.board-2048 .tile-2048.tile-new { will-change: transform; }
+
+/* Memory cards: smooth return after a wobble. */
+.mem-card { transition: transform 0.32s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .code-row { animation: none; }
+}

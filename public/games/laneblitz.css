@@ -1,0 +1,15 @@
+/* Lane Blitz — stage shell */
+.stage[data-game="laneblitz"] {
+  max-width: 480px;
+  padding: 0;
+  background: #090a24;
+}
+.lane-wrap {
+  position: relative;
+  width: 100%;
+}
+.lane-wrap .game-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
